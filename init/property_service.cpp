@@ -1223,6 +1223,13 @@ static void SetSafetyNetProps() {
     for (const auto& [name, value] : props) {
         OverrideProperty(name, value);
     }
+
+    if (!android::base::GetProperty("ro.boot.bl_state", "").empty()) {
+        OverrideProperty("ro.boot.bl_state", "0");
+    }
+    if (!android::base::GetProperty("ro.boot.write_protect", "").empty()) {
+        OverrideProperty("ro.boot.write_protect", "1");
+    }
 }
 
 static void LoadDebugProperties() {
