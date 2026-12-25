@@ -1359,10 +1359,8 @@ void PropertyLoadBootDefaults() {
     property_initialize_ro_cpu_abilist();
     property_initialize_ro_vendor_api_level();
 
-    if (SPOOF_SAFETYNET) {
-      if (!IsRecoveryMode()) {
+    if (SPOOF_SAFETYNET && !IsMicrodroid() && !IsRecoveryMode()) {
         SetSafetyNetProps();
-      }
     }
 
     LoadReleaseBuildProperties();
